@@ -221,10 +221,13 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 # Material-specific standard wire diameters
-d_values = np.array(mat["d_list"])
-Na_values = np.arange(3.0, 15.25, 0.25)
+try:
+    d_values = np.array(mat.get("d_list", [5,6,8,10,12]))
+except:
+    d_values = np.array([5,6,8,10,12])
 
-STANDARD_SIZES = mat["d_list"]
+Na_values = np.arange(3.0, 15.25, 0.25)
+STANDARD_SIZES = list(d_values)
 
 # ─────────────────────────────────────────────
 # OPTIMIZATION LOOP
@@ -291,7 +294,7 @@ df_feasible = df[df["feasible"] == True]
 # ─────────────────────────────────────────────
 # RECOMMENDED DESIGN
 # ─────────────────────────────────────────────
-has_feasible = len(df_feasible) > 0
+has_feasible = not df_feasible.empty
 
 if has_feasible:
     opt_d = df_feasible["d"].min()
